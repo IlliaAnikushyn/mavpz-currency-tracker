@@ -176,3 +176,41 @@ sequenceDiagram
         NS-->>-SC: готово
     end
 ```
+
+## S6. Джерело курсів знову працює
+
+```mermaid
+sequenceDiagram
+    participant SC as Scheduler
+    participant RS as RateService
+    participant CG as CoinGecko
+    participant SS as SubscriptionService
+    participant NS as NotificationService
+    participant DB as Database
+    participant TG as Telegram
+
+    SC->>+RS: updateRates()
+    RS->>+CG: getPrices(codes)
+    CG-->>-RS: курси
+    RS->>+DB: saveRate(currencyId, value, sourceId)
+    DB-->>-RS: rate
+    RS->>+DB: getSourceState(sourceId)
+    DB-->>-RS: warned_at
+    opt warned_at заповнене
+        RS->>+SS: findUsersToWarn(sourceId)
+        SS->>+DB: findUsersWithActiveSubscriptions(sourceId)
+        DB-->>-SS: користувачі
+        SS-->>-RS: користувачі
+        RS->>+NS: notifyRecovered(users, sourceName)
+        loop кожен користувач
+            NS->>+TG: sendMessage(telegramId, "курс знову оновлюється")
+            TG-->>-NS: 200 OK
+        end
+        NS-->>-RS: повідомлено
+        RS->>+DB: clearWarnedAt(sourceId)
+        DB-->>-RS: ok
+    end
+    RS->>+SS: checkSubscriptions(rate)
+    SS-->>-RS: перевірено, як у S1
+    RS-->>-SC: оновлено
+```
