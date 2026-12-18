@@ -119,11 +119,14 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
+    participant RS as RateService
     participant SS as SubscriptionService
     participant NS as NotificationService
     participant DB as Database
     participant TG as Telegram
 
+    RS->>+SS: checkSubscriptions(rate)
+    SS->>SS: isConditionMet(subscription, rates)
     SS->>+NS: createNotification(subscription, rate)
     NS->>+DB: saveNotification("очікує")
     DB-->>-NS: notification
@@ -145,6 +148,7 @@ sequenceDiagram
         SS->>+DB: disableAllSubscriptions(userId)
         DB-->>-SS: підписки вимкнено, не видалено
     end
+    SS-->>-RS: перевірено
 ```
 
 ## S5. Telegram тимчасово не приймає повідомлення
