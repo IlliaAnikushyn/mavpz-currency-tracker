@@ -8,6 +8,7 @@ erDiagram
     CURRENCY ||--o{ USER : "обрана для показу"
     CURRENCY ||--o{ SUBSCRIPTION : "відстежується в"
     CURRENCY ||--o{ RATE : "має"
+    CURRENCY ||--o{ RATE : "у ній виражено"
     RATE_SOURCE ||--o{ RATE : "надає"
     SUBSCRIPTION ||--o{ NOTIFICATION : "породжує"
     RATE ||--o{ NOTIFICATION : "спричиняє"
