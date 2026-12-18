@@ -178,7 +178,7 @@ sequenceDiagram
                 else 403: бота заблоковано
                     NS->>+DB: setNotificationStatus("не доставлено")
                     DB-->>-NS: ok
-                else інша помилка
+                else інша помилка або 10 секунд без відповіді
                     NS->>NS: keepPending()
                 end
             end
