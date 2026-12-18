@@ -37,7 +37,7 @@ erDiagram
         uuid id PK
         string condition "зміна у % або ціна"
         string direction "зростання або падіння"
-        decimal threshold
+        decimal threshold "% або ціна у валюті показу"
         duration period "лише для зміни у %"
         string repeat_mode "одноразова або з паузою"
         duration pause "лише для режиму з паузою"
