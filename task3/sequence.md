@@ -152,6 +152,7 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     participant SC as Scheduler
+    participant SS as SubscriptionService
     participant NS as NotificationService
     participant DB as Database
     participant TG as Telegram
@@ -167,13 +168,24 @@ sequenceDiagram
             else створене не більше години тому
                 NS->>+TG: sendMessage(telegramId, text)
                 TG-->>-NS: відповідь
-                opt 200 OK
+                alt 200 OK
                     NS->>+DB: setNotificationStatus("надіслано")
                     DB-->>-NS: ok
+                else 403: бота заблоковано
+                    NS->>+DB: setNotificationStatus("не доставлено")
+                    DB-->>-NS: ok
+                else інша помилка
+                    NS->>NS: keepPending()
                 end
             end
         end
-        NS-->>-SC: готово
+        NS-->>-SC: хто заблокував бота
+        opt є такі користувачі
+            SC->>+SS: disableAllSubscriptions(userIds)
+            SS->>+DB: setSubscriptionStatus("вимкнена")
+            DB-->>-SS: ok
+            SS-->>-SC: вимкнено
+        end
     end
 ```
 
