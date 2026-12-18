@@ -7,9 +7,9 @@ skinparam conditionStyle inside
 start
 :Минула хвилина; <<acceptEvent>>
 fork
-  :Запитати курси НБУ;
+  :Запитати курси НБУ\n(щонайбільше 10 секунд);
 fork again
-  :Запитати курси CoinGecko;
+  :Запитати курси CoinGecko\n(щонайбільше 10 секунд);
 end fork
 while (Є неопрацьоване джерело?) is ([так])
   if (Джерело відповіло?) then ([так])

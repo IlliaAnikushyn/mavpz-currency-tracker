@@ -94,7 +94,7 @@ sequenceDiagram
     loop щохвилини, доки CoinGecko не відповість
         SC->>+RS: updateRates()
         RS->>+CG: getPrices(codes)
-        CG-->>-RS: помилка або немає відповіді
+        CG-->>-RS: помилка або 10 секунд без відповіді
         RS->>+DB: getSourceState(sourceId)
         DB-->>-RS: час останнього курсу, warned_at
         opt минуло понад 10 хвилин і warned_at порожнє
