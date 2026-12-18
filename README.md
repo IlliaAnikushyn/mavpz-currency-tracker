@@ -13,7 +13,7 @@
 | 1 | [Домен і модель даних (ER)](task1/er-model.md) | [DEFENSE](task1/DEFENSE.md) |
 | 2 | [Вимоги та Use Cases](task2/requirements.md) | [DEFENSE](task2/DEFENSE.md) |
 | 3 | [Взаємодія (Sequence)](task3/sequence.md) | [DEFENSE](task3/DEFENSE.md) |
-| 4 | Процес (Activity) | заплановано |
+| 4 | [Процес (Activity)](task4/process.md) | [DEFENSE](task4/DEFENSE.md) |
 | 5 | Архітектура (Component) | заплановано |
 
 ## Робота з AI
