@@ -6,6 +6,11 @@ skinparam conditionStyle inside
 |Сервіс курсів|
 start
 :Минула хвилина; <<acceptEvent>>
+if (Попередня перевірка ще триває?) then ([так])
+  :Пропустити цей запуск;
+  stop
+else ([ні])
+endif
 fork
   :Запитати курси НБУ\n(щонайбільше 10 секунд);
 fork again
