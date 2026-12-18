@@ -45,6 +45,8 @@ erDiagram
     }
     NOTIFICATION {
         uuid id PK
-        datetime sent_at
+        datetime created_at
+        datetime sent_at "порожнє, доки не надіслано"
+        string status "очікує, надіслано, не доставлено"
     }
 ```

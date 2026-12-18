@@ -1,0 +1,35 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam actorStyle awesome
+skinparam shadowing false
+
+actor "Користувач" as User
+actor "Адміністратор" as Admin
+Admin --|> User
+
+rectangle "Трекер валют" {
+  usecase "Переглянути курс" as View
+  usecase "Переглянути графік курсу" as Chart
+  usecase "Знайти валюту" as Find
+  usecase "Підписатися на подію" as Subscribe
+  usecase "Дізнатися про подію\nз курсом" as Learn #FFF2CC
+  usecase "Керувати підписками" as Manage
+  usecase "Переглянути історію\nсповіщень" as History
+  usecase "Обрати валюту показу" as Display
+  usecase "Додати валюту" as AddCurrency
+  usecase "Перевірити стан джерел" as Sources
+}
+
+User --> View
+User --> Subscribe
+User --> Learn
+User --> Manage
+User --> History
+User --> Display
+Admin --> AddCurrency
+Admin --> Sources
+View ..> Find : <<include>>
+Subscribe ..> Find : <<include>>
+Chart ..> View : <<extend>>
+@enduml
