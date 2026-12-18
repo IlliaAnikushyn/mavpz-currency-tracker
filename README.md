@@ -11,7 +11,7 @@
 | № | Тема | DEFENSE.md |
 |---|------|--------|
 | 1 | [Домен і модель даних (ER)](task1/er-model.md) | [DEFENSE](task1/DEFENSE.md) |
-| 2 | Вимоги та Use Cases | заплановано |
+| 2 | [Вимоги та Use Cases](task2/requirements.md) | [DEFENSE](task2/DEFENSE.md) |
 | 3 | Взаємодія (Sequence) | заплановано |
 | 4 | Процес (Activity) | заплановано |
 | 5 | Архітектура (Component) | заплановано |
