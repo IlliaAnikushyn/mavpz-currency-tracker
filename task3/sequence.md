@@ -95,9 +95,9 @@ sequenceDiagram
         SC->>+RS: updateRates()
         RS->>+CG: getPrices(codes)
         CG-->>-RS: помилка або немає відповіді
-        RS->>+DB: getLastRateTime(sourceId)
-        DB-->>-RS: час останнього курсу
-        opt минуло понад 10 хвилин і попередження ще не було
+        RS->>+DB: getSourceState(sourceId)
+        DB-->>-RS: час останнього курсу, warned_at
+        opt минуло понад 10 хвилин і warned_at порожнє
             RS->>+SS: findUsersToWarn(sourceId)
             SS->>+DB: findUsersWithActiveSubscriptions(sourceId)
             DB-->>-SS: користувачі
@@ -108,6 +108,8 @@ sequenceDiagram
                 TG-->>-NS: 200 OK
             end
             NS-->>-RS: попереджено
+            RS->>+DB: setWarnedAt(sourceId, now)
+            DB-->>-RS: ok
         end
         RS-->>-SC: джерело недоступне
     end
