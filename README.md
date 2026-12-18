@@ -12,7 +12,7 @@
 |---|------|--------|
 | 1 | [Домен і модель даних (ER)](task1/er-model.md) | [DEFENSE](task1/DEFENSE.md) |
 | 2 | [Вимоги та Use Cases](task2/requirements.md) | [DEFENSE](task2/DEFENSE.md) |
-| 3 | Взаємодія (Sequence) | заплановано |
+| 3 | [Взаємодія (Sequence)](task3/sequence.md) | [DEFENSE](task3/DEFENSE.md) |
 | 4 | Процес (Activity) | заплановано |
 | 5 | Архітектура (Component) | заплановано |
 

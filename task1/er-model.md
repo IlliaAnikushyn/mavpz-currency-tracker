@@ -27,6 +27,7 @@ erDiagram
     RATE_SOURCE {
         uuid id PK
         string name "НБУ, CoinGecko"
+        datetime warned_at "порожнє, якщо джерело працює"
     }
     RATE {
         uuid id PK
