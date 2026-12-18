@@ -41,7 +41,7 @@ erDiagram
         duration period "лише для зміни у %"
         string repeat_mode "одноразова або з паузою"
         duration pause "лише для режиму з паузою"
-        boolean is_active
+        string status "активна, вимкнена, видалена"
     }
     NOTIFICATION {
         uuid id PK
